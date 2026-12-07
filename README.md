@@ -11,7 +11,8 @@ Faz parte do ecossistema Lily: https://lily-ecosystem.pages.dev
 - **Onde você assiste:** Netflix, Prime Video, HBO Max, Disney+, Globoplay, Apple TV+, Paramount+, Crunchyroll, YouTube ou **Outro**, pra quem assiste em sites ou apps não oficiais. Essa escolha fica **só no celular** e nunca vai pro servidor.
 - **Assistir junto:** divida uma série com um grupo por link ou QR code, sem conta. Cada um vê onde o outro parou.
 - **Terminados:** o que você acabou vai pra uma aba separada, e o app avisa quando sai episódio novo.
-- **Funciona sem internet** e instala na tela inicial (PWA). Tema escuro e claro.
+- **Funciona sem internet** e instala na tela inicial (PWA).
+- **Quatro temas:** Cinema (claro ou escuro), Locadora (anos 90, etiqueta amarela), Bilheteria (ingresso de papel e carimbo) e Madrugada (preto total, pra marcar no escuro sem acender a tela).
 
 ## Privacidade
 
@@ -19,7 +20,7 @@ O que você assiste sozinho fica só no seu celular. Só vai pro servidor o que 
 
 ## Como é feito
 
-- `public/`: o app, em HTML, CSS e JavaScript puros, sem etapa de build. Fontes Big Shoulders Display e Figtree (OFL) e [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) vêm junto, pra funcionar offline.
+- `public/`: o app, em HTML, CSS e JavaScript puros, sem etapa de build. Fontes Big Shoulders Display, Figtree, Bungee, Courier Prime e Outfit (OFL) e [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) vêm junto, pra funcionar offline.
 - `functions/api/`: a API (Cloudflare Pages Function): grupos, sincronização e a ponte pro TMDB, que esconde a chave.
 - `schema.sql`: o banco (Cloudflare D1).
 

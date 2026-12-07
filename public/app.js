@@ -35,7 +35,7 @@ const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ---------------------------------------------------------------- estado
 
 function vazio() {
-  return { tema: "sistema", nome: "", titulos: {}, progresso: {}, onde: {}, grupos: {} };
+  return { tema: "sistema", estilo: "cinema", nome: "", titulos: {}, progresso: {}, onde: {}, grupos: {} };
 }
 let E = carregar();
 function carregar() {
@@ -425,9 +425,15 @@ function animarFita(id) {
   f?.classList.add("mexeu");
 }
 
+// Bilheteria só existe clara; Locadora e Madrugada só escuras. O Cinema segue a escolha.
+const MODO_FIXO = { bilheteria: "claro", locadora: "escuro", madrugada: "escuro" };
+const ESTILOS = ["cinema", "locadora", "bilheteria", "madrugada"];
+
 function aplicarTema() {
-  let t = E.tema;
+  const estilo = ESTILOS.includes(E.estilo) ? E.estilo : "cinema";
+  let t = MODO_FIXO[estilo] || E.tema;
   if (t === "sistema") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+  document.documentElement.dataset.estilo = estilo;
   document.documentElement.dataset.modo = t;
   $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--fundo").trim();
 }
@@ -898,6 +904,15 @@ function desenharMenu() {
       }).join("")}</ul>`
     : `<p class="folha-nota">Nenhum grupo ainda. Abra uma série e toque em <b>Assistir junto</b> pra dividir com alguém.</p>`;
   document.querySelectorAll('input[name="tema"]').forEach((r) => (r.checked = r.value === E.tema));
+  document.querySelectorAll('input[name="estilo"]').forEach((r) => (r.checked = r.value === (E.estilo || "cinema")));
+  mostrarCampoModo();
+}
+function mostrarCampoModo() {
+  const fixo = MODO_FIXO[E.estilo];
+  $("#campo-modo").hidden = !!fixo;
+  $("#modo-nota").hidden = !fixo;
+  $("#modo-nota").textContent = { bilheteria: "A Bilheteria é sempre clara, como papel de ingresso.",
+    locadora: "A Locadora é sempre escura.", madrugada: "A Madrugada é sempre escura, pra não acender a tela na cara de ninguém." }[E.estilo] || "";
 }
 $("#btn-menu").addEventListener("click", () => { desenharMenu(); $("#dlg-menu").showModal(); });
 $("#lista-grupos").addEventListener("click", (ev) => {
@@ -908,6 +923,9 @@ $("#lista-grupos").addEventListener("click", (ev) => {
 });
 document.querySelectorAll('input[name="tema"]').forEach((r) => r.addEventListener("change", () => {
   E.tema = r.value; salvar(); aplicarTema();
+}));
+document.querySelectorAll('input[name="estilo"]').forEach((r) => r.addEventListener("change", () => {
+  E.estilo = r.value; salvar(); aplicarTema(); mostrarCampoModo();
 }));
 
 // fechar folhas tocando fora

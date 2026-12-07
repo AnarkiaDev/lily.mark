@@ -13,10 +13,14 @@
   <script>
     // Põe o tema antes de desenhar a página, pra não piscar a cor errada.
     try {
-      var t = (JSON.parse(localStorage.getItem("lily.mark")) || {}).tema || "sistema";
-      if (t === "sistema") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      var c = JSON.parse(localStorage.getItem("lily.mark")) || {};
+      var estilo = c.estilo || "cinema", t = c.tema || "sistema";
+      if (estilo === "bilheteria") t = "claro";
+      else if (estilo === "locadora" || estilo === "madrugada") t = "escuro";
+      else if (t === "sistema") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.estilo = estilo;
       document.documentElement.dataset.modo = t;
-    } catch (e) { document.documentElement.dataset.modo = "escuro"; }
+    } catch (e) { document.documentElement.dataset.estilo = "cinema"; document.documentElement.dataset.modo = "escuro"; }
   </script>
   <link rel="stylesheet" href="/app.css">
   <script type="module" src="/app.js"></script>
@@ -120,12 +124,28 @@
     <div id="lista-grupos"></div>
 
     <h2>Ajustes</h2>
-    <fieldset class="opcoes">
-      <legend>Aparência</legend>
-      <label><input type="radio" name="tema" value="sistema"> Igual ao celular</label>
-      <label><input type="radio" name="tema" value="escuro"> Escura</label>
-      <label><input type="radio" name="tema" value="claro"> Clara</label>
+    <fieldset class="estilos">
+      <legend>Tema</legend>
+      <label class="estilo"><input type="radio" name="estilo" value="cinema">
+        <span class="amostra" aria-hidden="true"><i style="background:#15111A"></i><i style="background:#D6403A"></i><i style="background:#F2ECE4"></i><i style="background:#F2C14E"></i></span>
+        <b>Cinema</b><small>Sala escura e fita vermelha</small></label>
+      <label class="estilo"><input type="radio" name="estilo" value="locadora">
+        <span class="amostra" aria-hidden="true"><i style="background:#0E1A3D"></i><i style="background:#FFD21F"></i><i style="background:#2E5BFF"></i><i style="background:#FF3D7F"></i></span>
+        <b>Locadora</b><small>Fita de vídeo e etiqueta amarela</small></label>
+      <label class="estilo"><input type="radio" name="estilo" value="bilheteria">
+        <span class="amostra" aria-hidden="true"><i style="background:#F4EAD5"></i><i style="background:#FFFBF2"></i><i style="background:#B3261E"></i><i style="background:#2A2420"></i></span>
+        <b>Bilheteria</b><small>Ingresso de papel e carimbo</small></label>
+      <label class="estilo"><input type="radio" name="estilo" value="madrugada">
+        <span class="amostra" aria-hidden="true"><i style="background:#000000"></i><i style="background:#101012"></i><i style="background:#8E7CC3"></i><i style="background:#8A8A92"></i></span>
+        <b>Madrugada</b><small>Preto total, pra ver no escuro</small></label>
     </fieldset>
+    <fieldset class="opcoes" id="campo-modo">
+      <legend>Claro ou escuro</legend>
+      <label><input type="radio" name="tema" value="sistema"> Igual ao celular</label>
+      <label><input type="radio" name="tema" value="escuro"> Escuro</label>
+      <label><input type="radio" name="tema" value="claro"> Claro</label>
+    </fieldset>
+    <p class="folha-nota" id="modo-nota" hidden></p>
     <p class="creditos">Capas e episódios vêm do <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. Este app usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
     <p class="creditos">lily.mark faz parte do <a href="https://lily-ecosystem.pages.dev/" rel="noopener">ecossistema Lily</a>, feito por Anarkia. Sem conta, sem anúncio.</p>
     <form method="dialog" class="folha-fechar"><button class="botao botao-texto">Fechar</button></form>

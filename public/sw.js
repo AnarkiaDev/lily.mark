@@ -1,6 +1,6 @@
 // Guarda o app no celular pra abrir sem internet (e as capas já vistas).
 // Ao mudar qualquer arquivo do app, aumente a VERSAO pra todo mundo receber a novidade.
-const VERSAO = "mark-1";
+const VERSAO = "mark-2";
 const CAPAS = "mark-capas";
 const MAX_CAPAS = 300;
 const ARQUIVOS = [
@@ -8,6 +8,8 @@ const ARQUIVOS = [
   "/icons/icone.svg", "/icons/icone-192.png",
   "/fonts/big-shoulders-display-latin-700-normal.woff2", "/fonts/big-shoulders-display-latin-800-normal.woff2",
   "/fonts/figtree-latin-400-normal.woff2", "/fonts/figtree-latin-700-normal.woff2",
+  "/fonts/bungee-latin-400-normal.woff2", "/fonts/courier-prime-latin-400-normal.woff2", "/fonts/courier-prime-latin-700-normal.woff2",
+  "/fonts/outfit-latin-300-normal.woff2", "/fonts/outfit-latin-500-normal.woff2", "/fonts/outfit-latin-700-normal.woff2",
 ];
 
 self.addEventListener("install", (ev) => {

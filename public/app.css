@@ -4,6 +4,15 @@
 @font-face { font-family: "Big Shoulders"; font-weight: 800; font-display: swap; src: url(/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2"); }
 @font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url(/fonts/figtree-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Figtree"; font-weight: 700; font-display: swap; src: url(/fonts/figtree-latin-700-normal.woff2) format("woff2"); }
+/* fontes dos outros temas (só baixam quando o tema está em uso) */
+@font-face { font-family: "Bungee"; font-weight: 100 900; font-display: swap; src: url(/fonts/bungee-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url(/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700 900; font-display: swap; src: url(/fonts/courier-prime-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 300; font-display: swap; src: url(/fonts/outfit-latin-300-normal.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 400 500; font-display: swap; src: url(/fonts/outfit-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 600 700; font-display: swap; src: url(/fonts/outfit-latin-700-normal.woff2) format("woff2"); }
+/* na Madrugada os títulos ficam finos: o "negrito" do título usa o peso médio */
+@font-face { font-family: "Outfit Fino"; font-weight: 100 900; font-display: swap; src: url(/fonts/outfit-latin-500-normal.woff2) format("woff2"); }
 
 /* Escuro (padrão): veludo de sala de cinema */
 :root {
@@ -320,3 +329,178 @@ svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-widt
 }
 .aviso button { border: 0; background: none; color: var(--fita); font-weight: 700; padding: .3rem .4rem; }
 :root[data-modo="escuro"] .aviso button { color: #B8322C; }
+
+/* ================================================================ escolha de tema */
+.estilos { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.estilos legend { font-weight: 700; margin-bottom: .5rem; }
+.estilo { position: relative; display: grid; gap: .35rem; padding: .7rem; border: 2px solid var(--linha); border-radius: 12px; background: var(--superficie); cursor: pointer; }
+.estilo input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.estilo:has(input:checked) { border-color: var(--fita); }
+.estilo:has(input:focus-visible) { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.estilo b { line-height: 1.2; }
+.estilo small { color: var(--fraco); font-size: .82rem; line-height: 1.25; }
+.amostra { display: flex; gap: 3px; }
+.amostra i { flex: 1; height: 20px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .35); }
+
+/* ================================================================ Locadora
+   videolocadora dos anos 90: azul-marinho, etiqueta amarela, faixa colorida de capa de fita */
+:root[data-estilo="locadora"] {
+  --fundo: #0E1A3D;
+  --superficie: #16244F;
+  --superficie-2: #213266;
+  --texto: #F6F2E6;
+  --fraco: #AEB8DB;
+  --linha: #2C3D7C;
+  --fita: #FFD21F;
+  --fita-tinta: #0E1A3D;
+  --ouro: #FF5C8F;
+  --ok: #5EE6C0;
+  --perigo: #FF8A80;
+  --sombra: 0 16px 34px -18px rgba(0, 0, 0, .8);
+  --titulo: "Bungee", "Arial Black", system-ui, sans-serif;
+  --faixa: linear-gradient(90deg, #FF3D7F 0 33.3%, #2E5BFF 0 66.6%, #FFD21F 0);
+  color-scheme: dark;
+}
+[data-estilo="locadora"] body { font-synthesis: none; }
+[data-estilo="locadora"] .marca { font-size: 1.9rem; }
+[data-estilo="locadora"] .abas button { font-size: 1rem; }
+[data-estilo="locadora"] .cartao {
+  border-radius: 6px;
+  background: var(--faixa) top / 100% 5px no-repeat, var(--superficie);
+  padding-top: calc(.75rem + 5px);
+}
+[data-estilo="locadora"] .cartao-capa, [data-estilo="locadora"] .cartao-capa img, [data-estilo="locadora"] .capa-texto { border-radius: 3px; }
+[data-estilo="locadora"] .capa-texto { font-size: .9rem; line-height: 1.1; }
+[data-estilo="locadora"] .cartao-texto h2 { font-size: 1.1rem; line-height: 1.12; }
+[data-estilo="locadora"] .fita {
+  top: 8px; right: -8px; min-width: 44px; padding: .3rem .45rem .35rem;
+  clip-path: none; border-radius: 2px; border-top: 4px solid #FF3D7F;
+  transform: rotate(4deg); box-shadow: 0 3px 8px rgba(0, 0, 0, .5);
+}
+[data-estilo="locadora"] .fita b { font-size: 1.05rem; }
+[data-estilo="locadora"] .fita small { font-size: .65rem; }
+[data-estilo="locadora"] .fita-filme b { font-size: .8rem; }
+[data-estilo="locadora"] .acao, [data-estilo="locadora"] .chip, [data-estilo="locadora"] .teclado button,
+[data-estilo="locadora"] .passo-botao, [data-estilo="locadora"] .botao, [data-estilo="locadora"] .adicionar,
+[data-estilo="locadora"] .resultado, [data-estilo="locadora"] .linha-botao, [data-estilo="locadora"] .estilo { border-radius: 4px; }
+[data-estilo="locadora"] .acao { font-size: .95rem; }
+[data-estilo="locadora"] .adicionar { font-size: 1.05rem; }
+[data-estilo="locadora"] .folha { border-radius: 8px 8px 0 0; background: var(--faixa) top / 100% 5px no-repeat, var(--fundo); }
+@media (min-width: 40rem) { [data-estilo="locadora"] .folha { border-radius: 8px; } }
+[data-estilo="locadora"] .folha h2 { font-size: 1.5rem; line-height: 1.1; }
+[data-estilo="locadora"] .folha h3 { font-size: .95rem; }
+[data-estilo="locadora"] .vazio h2 { font-size: 1.8rem; line-height: 1.1; }
+[data-estilo="locadora"] .visor { font-size: 3.4rem; }
+[data-estilo="locadora"] .teclado button:not(.tecla-fraca) { font-size: 1.4rem; }
+[data-estilo="locadora"] .chip { font-size: .9rem; }
+[data-estilo="locadora"] .passo-valor b { font-size: 1.9rem; }
+[data-estilo="locadora"] .passo-botao { font-size: 1.5rem; }
+[data-estilo="locadora"] .placar b { font-size: .95rem; }
+[data-estilo="locadora"] .aviso button { color: #2E5BFF; }
+
+/* ================================================================ Bilheteria
+   papel de ingresso, picote e carimbo vermelho; sempre clara */
+:root[data-estilo="bilheteria"] {
+  --fundo: #F4EAD5;
+  --superficie: #FFFBF2;
+  --superficie-2: #EFE3C8;
+  --texto: #2A2420;
+  --fraco: #6B5F51;
+  --linha: #D6C5A2;
+  --fita: #B3261E;
+  --fita-tinta: #FFFBF2;
+  --ouro: #8A5A00;
+  --ok: #2F6B3A;
+  --perigo: #B3261E;
+  --sombra: none;
+  --titulo: "Courier Prime", "Courier New", ui-monospace, monospace;
+  color-scheme: light;
+}
+[data-estilo="bilheteria"] .marca { font-size: 2.2rem; letter-spacing: -.02em; }
+[data-estilo="bilheteria"] .abas button { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .04em; }
+/* o cartão é um ingresso: meia-lua dos dois lados e picote entre a capa e o texto */
+[data-estilo="bilheteria"] .cartao {
+  border-radius: 6px;
+  background: linear-gradient(var(--linha) 55%, transparent 0) calc(.75rem + 104px + .4rem) 0 / 2px 10px repeat-y, var(--superficie);
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  filter: drop-shadow(0 2px 0 var(--linha));
+}
+[data-estilo="bilheteria"] .cartao-capa, [data-estilo="bilheteria"] .cartao-capa img, [data-estilo="bilheteria"] .capa-texto { border-radius: 3px; }
+[data-estilo="bilheteria"] .cartao-texto h2 { font-size: 1.35rem; line-height: 1.05; letter-spacing: -.02em; }
+/* o marcador é o canhoto carimbado */
+[data-estilo="bilheteria"] .fita {
+  top: 6px; right: 4px; padding: .3rem .4rem;
+  clip-path: none; border-radius: 4px;
+  background: rgba(255, 251, 242, .94); color: var(--fita);
+  border: 3px double var(--fita); box-shadow: none;
+  transform: rotate(-8deg);
+}
+[data-estilo="bilheteria"] .fita b { font-size: 1.2rem; }
+[data-estilo="bilheteria"] .fita-filme b { font-size: .95rem; }
+[data-estilo="bilheteria"] .acao, [data-estilo="bilheteria"] .chip, [data-estilo="bilheteria"] .teclado button,
+[data-estilo="bilheteria"] .passo-botao, [data-estilo="bilheteria"] .botao, [data-estilo="bilheteria"] .adicionar,
+[data-estilo="bilheteria"] .resultado, [data-estilo="bilheteria"] .linha-botao, [data-estilo="bilheteria"] .estilo { border-radius: 4px; }
+[data-estilo="bilheteria"] .acao { font-size: 1.05rem; text-transform: uppercase; }
+[data-estilo="bilheteria"] .adicionar { font-size: 1.15rem; text-transform: uppercase; box-shadow: 0 8px 18px -8px rgba(80, 30, 10, .5); }
+[data-estilo="bilheteria"] .resultado, [data-estilo="bilheteria"] .teclado button, [data-estilo="bilheteria"] .passo-botao,
+[data-estilo="bilheteria"] .linha-botao { border: 1.5px dashed var(--linha); }
+[data-estilo="bilheteria"] .folha h2 { font-size: 1.7rem; letter-spacing: -.02em; }
+[data-estilo="bilheteria"] .folha h3 { text-transform: uppercase; font-size: 1rem; letter-spacing: .06em; }
+[data-estilo="bilheteria"] .vazio h2 { font-size: 2.1rem; letter-spacing: -.03em; }
+[data-estilo="bilheteria"] .visor { font-size: 3.9rem; letter-spacing: -.04em; }
+[data-estilo="bilheteria"] .teclado button:not(.tecla-fraca) { font-size: 1.7rem; }
+[data-estilo="bilheteria"] .folha::backdrop { background: rgba(42, 36, 32, .45); }
+
+/* ================================================================ Madrugada
+   preto total, pouco brilho, nada que acenda a tela; sempre escura */
+:root[data-estilo="madrugada"] {
+  --fundo: #000000;
+  --superficie: #0C0C0E;
+  --superficie-2: #16161A;
+  --texto: #D6D3DC;
+  --fraco: #827F8B;
+  --linha: #1F1F24;
+  --fita: #8E7CC3;
+  --fita-tinta: #000000;
+  --ouro: #BFA06A;
+  --ok: #6FA597;
+  --perigo: #C27C78;
+  --sombra: none;
+  --titulo: "Outfit Fino", system-ui, sans-serif;
+  --corpo: "Outfit", system-ui, sans-serif;
+  color-scheme: dark;
+}
+[data-estilo="madrugada"] .marca { font-size: 2rem; letter-spacing: -.01em; }
+[data-estilo="madrugada"] .marca span { font-family: "Outfit"; font-weight: 300; }
+[data-estilo="madrugada"] .abas button { font-size: 1.05rem; }
+[data-estilo="madrugada"] .abas button[aria-selected="true"] { border-bottom-width: 2px; }
+[data-estilo="madrugada"] .cartao { border: 1px solid var(--linha); background: var(--superficie); }
+[data-estilo="madrugada"] .cartao-capa img { filter: brightness(.78); }
+[data-estilo="madrugada"] .cartao-texto h2 { font-size: 1.35rem; line-height: 1.1; }
+/* o marcador vira só uma etiqueta discreta, sem fita */
+[data-estilo="madrugada"] .fita {
+  top: 6px; right: 6px; white-space: nowrap; flex-direction: row; align-items: baseline; gap: .25rem;
+  min-width: 0; padding: .2rem .45rem; clip-path: none; border-radius: 999px;
+  background: rgba(0, 0, 0, .78); color: var(--fita); box-shadow: inset 0 0 0 1px rgba(142, 124, 195, .45);
+}
+[data-estilo="madrugada"] .fita b { font-size: .95rem; }
+[data-estilo="madrugada"] .fita small { font-size: .72rem; }
+[data-estilo="madrugada"] .fita-filme { flex-direction: column; align-items: flex-end; gap: 0; border-radius: 10px; }
+[data-estilo="madrugada"] .fita-filme b { font-size: .85rem; }
+/* botões só com contorno: nada de bloco colorido aceso */
+[data-estilo="madrugada"] .acao[data-acao="mais1"], [data-estilo="madrugada"] .botao-cheio,
+[data-estilo="madrugada"] .chip[aria-checked="true"] { background: transparent; color: var(--fita); border: 1.5px solid var(--fita); }
+[data-estilo="madrugada"] .adicionar { background: #000; color: var(--fita); border: 1.5px solid var(--fita); box-shadow: none; font-size: 1.15rem; }
+[data-estilo="madrugada"] .acao { font-size: 1.05rem; }
+[data-estilo="madrugada"] .folha { border: 1px solid var(--linha); border-bottom: 0; }
+[data-estilo="madrugada"] .folha::backdrop { background: rgba(0, 0, 0, .75); }
+[data-estilo="madrugada"] .folha h2 { font-size: 1.7rem; }
+[data-estilo="madrugada"] .vazio h2 { font-size: 2.1rem; }
+[data-estilo="madrugada"] .visor { font-size: 4rem; }
+[data-estilo="madrugada"] .teclado button:not(.tecla-fraca) { font-size: 1.6rem; }
+[data-estilo="madrugada"] .qr { filter: brightness(.85); }
+[data-estilo="madrugada"] .aviso { background: var(--superficie-2); color: var(--texto); border: 1px solid var(--linha); }
+[data-estilo="madrugada"] .aviso button { color: var(--fita); }
