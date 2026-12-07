@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Ícone do lily.mark: o lírio da família Lily brotando da fita de marcador.
+       Cores: veludo de sala de cinema e o vermelho da fita do app. -->
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2133"/>
+      <stop offset="1" stop-color="#120e16"/>
+    </linearGradient>
+    <linearGradient id="petala" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF4EC"/>
+      <stop offset="1" stop-color="#F08378"/>
+    </linearGradient>
+    <linearGradient id="fita" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8322c"/>
+      <stop offset=".5" stop-color="#e04a43"/>
+      <stop offset="1" stop-color="#b8322c"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#fundo)"/>
+  <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#3a2c42" stroke-width="6"/>
+  <!-- fita de marcador -->
+  <path d="M106 128 H150 V222 L128 204 L106 222 Z" fill="url(#fita)"/>
+  <!-- lírio -->
+  <g transform="translate(-35 6) scale(1.2)">
+    <path d="M136 108 C116 92 100 70 96 44 C118 52 134 76 136 108 Z" fill="#a8605c"/>
+    <path d="M136 108 C156 92 172 70 176 44 C154 52 138 76 136 108 Z" fill="#a8605c"/>
+    <path d="M136 112 C112 110 86 96 72 74 C66 64 58 66 58 76 C58 88 70 96 84 100 C102 106 120 110 136 112 Z" fill="url(#petala)"/>
+    <path d="M136 112 C160 110 186 96 200 74 C206 64 214 66 214 76 C214 88 202 96 188 100 C170 106 152 110 136 112 Z" fill="url(#petala)"/>
+    <path d="M136 116 C116 98 114 68 136 40 C158 68 156 98 136 116 Z" fill="#FFF4EC"/>
+  </g>
+</svg>

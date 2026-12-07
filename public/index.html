@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>lily.mark</title>
+  <meta name="description" content="Guarde o episódio e o minuto em que você parou numa série ou num filme. Divida com quem assiste junto.">
+  <meta name="theme-color" content="#15111A">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icone-180.png">
+  <link rel="preload" href="/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Põe o tema antes de desenhar a página, pra não piscar a cor errada.
+    try {
+      var t = (JSON.parse(localStorage.getItem("lily.mark")) || {}).tema || "sistema";
+      if (t === "sistema") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.modo = t;
+    } catch (e) { document.documentElement.dataset.modo = "escuro"; }
+  </script>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+
+<header class="topo">
+  <h1 class="marca"><span>lily.</span>mark</h1>
+  <button id="btn-menu" class="botao-icone" type="button" aria-label="Grupos e ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<nav class="abas" role="tablist" aria-label="O que mostrar">
+  <button role="tab" id="aba-assistindo" aria-selected="true" data-aba="assistindo">Assistindo</button>
+  <button role="tab" id="aba-terminados" aria-selected="false" data-aba="terminados">Terminados</button>
+</nav>
+
+<main id="estante" class="estante" aria-live="polite"></main>
+
+<button id="btn-adicionar" class="adicionar" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  <span>Adicionar</span>
+</button>
+
+<!-- Adicionar: buscar no TMDB ou só com o nome -->
+<dialog id="dlg-adicionar" class="folha folha-alta">
+  <div class="folha-corpo">
+    <h2>O que você está assistindo?</h2>
+    <form id="form-busca" class="busca" autocomplete="off" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="busca" type="search" placeholder="Nome da série ou do filme" aria-label="Nome da série ou do filme" enterkeyhint="search">
+    </form>
+    <p id="busca-status" class="folha-nota" role="status"></p>
+    <ul id="resultados" class="resultados"></ul>
+    <form id="form-manual" class="manual" hidden>
+      <p class="folha-nota">Não achou? Adicione só com o nome.</p>
+      <div class="manual-linha">
+        <input name="nome" maxlength="80" placeholder="Nome" aria-label="Nome" required>
+        <div class="segmentado" role="radiogroup" aria-label="É série ou filme?">
+          <label><input type="radio" name="tipo" value="serie" checked><span>Série</span></label>
+          <label><input type="radio" name="tipo" value="filme"><span>Filme</span></label>
+        </div>
+      </div>
+      <button class="botao botao-cheio" type="submit">Adicionar</button>
+    </form>
+    <form method="dialog" class="folha-fechar"><button class="botao botao-texto">Fechar</button></form>
+  </div>
+</dialog>
+
+<!-- Onde você assiste -->
+<dialog id="dlg-onde" class="folha">
+  <form method="dialog" id="form-onde" class="folha-corpo">
+    <h2 id="onde-titulo">Onde você assiste?</h2>
+    <div id="servicos" class="servicos" role="radiogroup" aria-label="Streaming"></div>
+    <label id="campo-outro" class="campo" hidden>Nome do site ou app
+      <input name="outro" maxlength="40" placeholder="Ex.: o site que você usa">
+      <small>Fica guardado só neste celular. Nunca vai pro servidor, nem pra quem assiste junto.</small>
+    </label>
+    <div class="folha-acoes">
+      <button class="botao botao-texto" value="pular" formnovalidate>Pular</button>
+      <button class="botao botao-cheio" value="guardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Teclado do minuto -->
+<dialog id="dlg-minuto" class="folha">
+  <div class="folha-corpo">
+    <h2 id="minuto-titulo">Em que minuto parou?</h2>
+    <output id="minuto-visor" class="visor" aria-live="polite">0:00</output>
+    <p id="minuto-dica" class="folha-nota visor-dica">Digite só os números: 3210 vira 32:10.</p>
+    <div class="teclado" id="teclado">
+      <button type="button" data-tecla="1">1</button><button type="button" data-tecla="2">2</button><button type="button" data-tecla="3">3</button>
+      <button type="button" data-tecla="4">4</button><button type="button" data-tecla="5">5</button><button type="button" data-tecla="6">6</button>
+      <button type="button" data-tecla="7">7</button><button type="button" data-tecla="8">8</button><button type="button" data-tecla="9">9</button>
+      <button type="button" data-tecla="zerar" class="tecla-fraca">Do começo</button><button type="button" data-tecla="0">0</button>
+      <button type="button" data-tecla="apagar" class="tecla-fraca" aria-label="Apagar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>
+    </div>
+    <div class="folha-acoes">
+      <button class="botao botao-texto" type="button" id="minuto-cancelar">Cancelar</button>
+      <button class="botao botao-cheio" type="button" id="minuto-guardar">Guardar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Detalhes de uma série ou filme -->
+<dialog id="dlg-titulo" class="folha folha-alta">
+  <div class="folha-corpo" id="titulo-corpo"></div>
+</dialog>
+
+<!-- Assistir junto -->
+<dialog id="dlg-junto" class="folha folha-alta">
+  <div class="folha-corpo" id="junto-corpo"></div>
+</dialog>
+
+<!-- Grupos e ajustes -->
+<dialog id="dlg-menu" class="folha folha-alta">
+  <div class="folha-corpo">
+    <h2>Quem assiste junto</h2>
+    <div id="lista-grupos"></div>
+
+    <h2>Ajustes</h2>
+    <fieldset class="opcoes">
+      <legend>Aparência</legend>
+      <label><input type="radio" name="tema" value="sistema"> Igual ao celular</label>
+      <label><input type="radio" name="tema" value="escuro"> Escura</label>
+      <label><input type="radio" name="tema" value="claro"> Clara</label>
+    </fieldset>
+    <p class="creditos">Capas e episódios vêm do <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. Este app usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+    <p class="creditos">lily.mark faz parte do <a href="https://lily-ecosystem.pages.dev/" rel="noopener">ecossistema Lily</a>, feito por Anarkia. Sem conta, sem anúncio.</p>
+    <form method="dialog" class="folha-fechar"><button class="botao botao-texto">Fechar</button></form>
+  </div>
+</dialog>
+
+<!-- Entrar num grupo pelo link -->
+<dialog id="dlg-entrar" class="folha">
+  <form id="form-entrar" class="folha-corpo">
+    <h2>Te chamaram pra assistir junto</h2>
+    <p class="folha-nota">Diga seu nome pra entrar. Vocês vão ver onde cada um parou nas séries do grupo, sem criar conta.</p>
+    <label class="campo">Seu nome
+      <input name="nome" maxlength="40" autocomplete="given-name" required placeholder="Como te chamam">
+    </label>
+    <p id="entrar-erro" class="erro" role="alert" hidden></p>
+    <div class="folha-acoes">
+      <button class="botao botao-texto" type="button" id="entrar-cancelar">Agora não</button>
+      <button class="botao botao-cheio" type="submit">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" class="aviso" role="status" hidden>
+  <span id="aviso-texto"></span>
+  <button id="aviso-acao" type="button" hidden></button>
+</div>
+
+<script src="/vendor/qrcode.js" defer></script>
+</body>
+</html>
