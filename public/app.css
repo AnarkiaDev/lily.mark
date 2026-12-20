@@ -71,6 +71,7 @@ svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-widt
   min-height: 46px; padding: 0 1.1rem;
   border: 2px solid transparent; border-radius: 999px; background: none; font-weight: 700;
 }
+a.botao { color: inherit; text-decoration: none; justify-self: start; }
 .botao-cheio { background: var(--fita); color: var(--fita-tinta); }
 .botao-borda { border-color: var(--linha); background: var(--superficie); }
 .botao-texto { color: var(--fraco); text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }

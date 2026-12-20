@@ -983,8 +983,23 @@ addEventListener("hashchange", verConvite);
 
 // ---------------------------------------------------------------- início
 
+// ---------------------------------------------------------------- apoio
+// Depois de umas 15 aberturas, um aviso só, uma única vez, convidando a apoiar.
+const APOIO = "https://lily-ecosystem.pages.dev/apoiar";
+function talvezLembrarApoio() {
+  try {
+    if (localStorage.getItem("lily-apoio-lembrado")) return;
+    const n = Number(localStorage.getItem("lily-aberturas") || 0) + 1;
+    localStorage.setItem("lily-aberturas", String(n));
+    if (n < 15) return;
+    localStorage.setItem("lily-apoio-lembrado", "1");
+    setTimeout(() => avisar("O mark é feito por uma pessoa só. Curtiu?", "☕ Apoiar", () => open(APOIO, "_blank", "noopener")), 4000);
+  } catch { /* sem localStorage: deixa quieto */ }
+}
+
 desenhar();
 verConvite();
+talvezLembrarApoio();
 agendarSync(0);
 setTimeout(conferirNovidades, 1500);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

@@ -1,6 +1,6 @@
 // Guarda o app no celular pra abrir sem internet (e as capas já vistas).
 // Ao mudar qualquer arquivo do app, aumente a VERSAO pra todo mundo receber a novidade.
-const VERSAO = "mark-2";
+const VERSAO = "mark-3";
 const CAPAS = "mark-capas";
 const MAX_CAPAS = 300;
 const ARQUIVOS = [
